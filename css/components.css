@@ -110,6 +110,87 @@
   }
 }
 
+/* ---------- Button (Figma: "Button" i Contact me) ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.button__icon {
+  flex-shrink: 0;
+}
+
+/* ---------- Contact me (Figma: "Contact me") ---------- */
+
+/* Mobil: högerställd */
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 40px;
+  padding: 32px var(--grid-margin);
+  text-align: right;
+}
+
+.contact__title {
+  width: 100%;
+}
+
+.contact__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--grid-gap);
+}
+
+/* "Kopierat!" visas bredvid knappen (till vänster på mobil, till höger på desktop) */
+.contact__copy {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.contact__status {
+  overflow-wrap: anywhere;
+}
+
+.contact__status:empty {
+  display: none;
+}
+
+/* Desktop: vänsterställd */
+@media (min-width: 768px) {
+  .contact {
+    align-items: flex-start;
+    padding: 40px var(--grid-margin) 60px;
+    text-align: left;
+  }
+
+  .contact__buttons {
+    align-items: flex-start;
+  }
+
+  .contact__copy {
+    flex-direction: row;
+  }
+}
+
 /* ---------- Hero (Figma: "Test") ---------- */
 
 .hero__title,

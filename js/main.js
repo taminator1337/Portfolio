@@ -25,3 +25,43 @@ if (header) {
     }
   });
 }
+
+// Kopiera e-postadressen till urklipp och visa "Kopierat!" bredvid knappen
+const copyButton = document.querySelector("[data-copy-email]");
+const copyStatus = document.querySelector("[data-copy-status]");
+
+if (copyButton && copyStatus) {
+  let hideTimer;
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    // Reserv för äldre webbläsare och sidor som öppnas direkt från disk
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "absolute";
+    field.style.left = "-9999px";
+    document.body.append(field);
+    field.select();
+    const ok = document.execCommand("copy");
+    field.remove();
+    if (!ok) throw new Error("Copy failed");
+  };
+
+  copyButton.addEventListener("click", async () => {
+    const email = copyButton.dataset.copyEmail;
+    try {
+      await copyText(email);
+      copyStatus.textContent = "Kopierat!";
+    } catch {
+      copyStatus.textContent = email;
+    }
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      copyStatus.textContent = "";
+    }, 3000);
+  });
+}
