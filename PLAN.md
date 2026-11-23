@@ -28,8 +28,8 @@ på 375, 390, 1440 och 1728 px.
 - **Designvariabler → CSS custom properties.** Figma-variablerna har en mobil- och en desktop-mode.
   De blir variabler på `:root` som byts i en media query:
   - mobil: 6 kolumner, marginal 8 px, gap 8 px
-  - desktop: 12 kolumner, marginal 16 px, gap 16 px
-- **Typsnitt:** Satoshi (rubriker, från Fontshare) och Inter (brödtext). Båda ligger lokalt i `fonts/`.
+  - desktop (från 768 px): 12 kolumner, marginal 16 px, gap 16 px
+- **Typsnitt:** Satoshi (rubriker) hämtas via Fontshare och Inter (brödtext) via Google Fonts. De kan flyttas in lokalt senare om det behövs.
 - **Brytpunkter:** mobil följer 375-designen och fungerar upp till 390 px (iPhone 13/14).
   Mellanlägen, som surfplatta, anpassas. Desktop följer 1440-designen och är flytande upp till 1728 px
   (MacBook 16"). Över 1728 px centreras innehållet.
@@ -50,7 +50,6 @@ css/
   components.css    ← nav, knappar, media card, case details, contact
 js/
   main.js
-fonts/
 images/             ← platshållare tills riktiga bilder finns
 ```
 

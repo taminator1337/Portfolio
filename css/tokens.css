@@ -1,0 +1,57 @@
+/*
+  Designvariabler från Figma (Portfolio → variabler).
+  Figma har två modes: Mobile (designbredd 375) och Desktop (designbredd 1440).
+  Mobile är standard. Desktop-värdena gäller från brytpunkten 768px.
+*/
+
+:root {
+  /* Färger */
+  --text-primary: #000000;
+  --background-primary: #ffffff;
+  --border-primary: #000000;
+  --placeholder: #d9d9d9;
+
+  /* Typsnitt */
+  --font-heading: "Satoshi", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Textstorlekar – Mobile */
+  --text-heading: 40px;
+  --text-subheading: 20px;
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-link-sm: 16px;
+
+  /* Radier – Mobile */
+  --radius-l: 12px;
+  --radius-m: 8px;
+  --radius-s: 4px;
+
+  /* Grid – Mobile */
+  --grid-columns: 6;
+  --grid-margin: 8px;
+  --grid-gap: 8px;
+
+  /* Sidans maxbredd (MacBook 16") */
+  --page-max-width: 1728px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    /* Textstorlekar – Desktop */
+    --text-heading: 64px;
+    --text-subheading: 32px;
+    --text-body-lg: 20px;
+    --text-body-md: 16px;
+    --text-link-sm: 20px;
+
+    /* Radier – Desktop */
+    --radius-l: 16px;
+    --radius-m: 12px;
+
+    /* Grid – Desktop */
+    --grid-columns: 12;
+    --grid-margin: 16px;
+    --grid-gap: 16px;
+  }
+}

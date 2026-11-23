@@ -1,0 +1,18 @@
+/* Komponenter */
+
+/* ---------- Hero (Figma: "Test") ---------- */
+
+.hero__title,
+.hero__intro {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .hero__title {
+    grid-column: 1 / span 4;
+  }
+
+  .hero__intro {
+    grid-column: 1 / span 6;
+  }
+}
