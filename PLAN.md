@@ -56,7 +56,7 @@ images/             ← platshållare tills riktiga bilder finns
 
 ## Steg
 
-0. **Plan och repo.** Skapa repot, lägg till `PLAN.md`, `README.md` och `.gitignore`. Publicera på GitHub som öppet repo.
+0. **Plan och repo.** Skapa ett lokalt git-repo med `PLAN.md`, `README.md` och `.gitignore`.
 1. **Grund.** Filstruktur, reset, typsnitt, tokens (färger, typografi, radier, grid) och baslayout.
 2. **Navigation.** Desktop och mobil, öppna/stäng-animation och länkar. "Case" är dold tills vidare.
    About och Contact visas men har inga sidor än.
@@ -79,5 +79,4 @@ images/             ← platshållare tills riktiga bilder finns
 - [ ] About- och Contact-sidorna designas senare.
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
-- [ ] Beslut om GitHub Pages.
 - [ ] Riktiga bilder och texter till casen.
