@@ -125,7 +125,7 @@
   font-family: var(--font-body);
   font-size: var(--text-body-lg);
   font-weight: 400;
-  line-height: normal;
+  line-height: var(--leading-body-lg);
   white-space: nowrap;
 }
 
@@ -241,6 +241,205 @@
 @media (min-width: 768px) {
   .work__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Case details (Figma: "Case details", State=Open/Closed) ---------- */
+
+/*
+  Mobil: allt ligger i en kolumn. Avstånden sätts med marginaler så att
+  den stängda artikeln inte tar någon plats.
+*/
+.case-details {
+  row-gap: 0;
+  padding-block: var(--grid-gap);
+}
+
+.case-details__media {
+  grid-column: 1 / -1;
+  border-radius: var(--radius-m);
+  aspect-ratio: 4 / 5;
+}
+
+.case-details__facts,
+.case-details__team,
+.case-details__article {
+  grid-column: 1 / -1;
+}
+
+.case-details__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.case-details__fact,
+.case-details__team {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-details__team {
+  margin-top: 24px;
+}
+
+/* Artikeln fälls ut med grid-template-rows 0fr → 1fr */
+.case-details__article {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 400ms ease,
+    opacity 300ms ease,
+    visibility 0s linear 400ms;
+}
+
+.case-details__article-inner {
+  overflow: hidden;
+}
+
+.case-article {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.case-article strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Fortsättningsstycken skiljs med en tom rad, som i Figma */
+.case-article p + p {
+  margin-top: 1lh;
+}
+
+.case-details__toggle {
+  grid-column: 4 / span 3;
+  justify-self: end;
+  margin-top: 8px;
+}
+
+.case-details__toggle-open,
+.case-details__toggle .icon-eye-closed {
+  display: none;
+}
+
+/* Öppet läge */
+.case-details.is-open .case-details__article {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 400ms ease,
+    opacity 300ms ease 100ms,
+    visibility 0s;
+}
+
+.case-details.is-open .case-details__toggle {
+  grid-column: 6;
+  justify-self: stretch;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+.case-details.is-open .case-details__toggle-closed,
+.case-details.is-open .case-details__toggle .icon-eye {
+  display: none;
+}
+
+.case-details.is-open .case-details__toggle .icon-eye-closed {
+  display: block;
+}
+
+/* Desktop: media överst, sedan Role/Period, Team, artikel och knapp i kolumner */
+@media (min-width: 768px) {
+  .case-details {
+    row-gap: var(--grid-gap);
+  }
+
+  .case-details__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .case-details__facts {
+    grid-column: 1 / span 3;
+    grid-row: 2;
+    gap: 40px;
+    margin-top: 0;
+  }
+
+  .case-details__team {
+    grid-column: 5 / span 2;
+    grid-row: 2;
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .case-details__article {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+  }
+
+  .case-article {
+    max-width: 516px;
+    padding-top: 0;
+  }
+
+  .case-details__toggle {
+    grid-column: 11 / span 2;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .case-details.is-open .case-details__team {
+    grid-column: 4 / span 2;
+  }
+
+  .case-details.is-open .case-details__toggle {
+    grid-column: 12;
+    grid-row: 3;
+    align-self: start;
+    justify-self: end;
+    justify-content: center;
+    margin-top: 0;
+  }
+}
+
+/* ---------- Case grid (Figma: "Case grid") ---------- */
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-inline: var(--grid-margin);
+}
+
+.case-grid__item--full {
+  grid-column: 1 / -1;
+}
+
+.case-grid__item--left {
+  grid-column: 1 / span 3;
+}
+
+.case-grid__item--right {
+  grid-column: 4 / span 3;
+}
+
+@media (min-width: 768px) {
+  .case-grid__item--left {
+    grid-column: 1 / span 6;
+  }
+
+  .case-grid__item--right {
+    grid-column: 7 / span 6;
   }
 }
 

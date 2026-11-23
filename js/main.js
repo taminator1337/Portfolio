@@ -26,6 +26,18 @@ if (header) {
   });
 }
 
+// Case details: Read more växlar mellan State=Closed och State=Open
+document.querySelectorAll("[data-case-details]").forEach((details) => {
+  const toggle = details.querySelector("[data-case-toggle]");
+  if (!toggle) return;
+
+  toggle.addEventListener("click", () => {
+    const open = !details.classList.contains("is-open");
+    details.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+});
+
 // Kopiera e-postadressen till urklipp och visa "Kopierat!" bredvid knappen
 const copyButton = document.querySelector("[data-copy-email]");
 const copyStatus = document.querySelector("[data-copy-status]");

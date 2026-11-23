@@ -24,6 +24,12 @@
   --text-link-sm: 16px;
   --text-link-lg: 40px;
 
+  /* Radhöjder – Figma avrundar "Auto" till hela pixlar */
+  --leading-heading: 54px;
+  --leading-subheading: 27px;
+  --leading-body-lg: 19px;
+  --leading-body-md: 17px;
+
   /* Radier – Mobile */
   --radius-l: 12px;
   --radius-m: 8px;
@@ -47,6 +53,12 @@
     --text-body-md: 16px;
     --text-link-sm: 20px;
     --text-link-lg: 64px;
+
+    /* Radhöjder – Desktop */
+    --leading-heading: 86px;
+    --leading-subheading: 43px;
+    --leading-body-lg: 24px;
+    --leading-body-md: 19px;
 
     /* Radier – Desktop */
     --radius-l: 16px;
