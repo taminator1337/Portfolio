@@ -412,6 +412,17 @@
   }
 }
 
+/* Surfplatta och liten laptop (768–1199px): bredare kolumner för Role/Period och artikeln */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .case-details__facts {
+    grid-column: 1 / span 6;
+  }
+
+  .case-details__article {
+    grid-column: 7 / span 6;
+  }
+}
+
 /* ---------- Case grid (Figma: "Case grid") ---------- */
 
 .case-grid {
@@ -451,8 +462,9 @@
 }
 
 @media (min-width: 768px) {
+  /* Figma: kolumn 1–4. Rubriken får hela bredden så att den inte bryts under 1440px. */
   .hero__title {
-    grid-column: 1 / span 4;
+    grid-column: 1 / -1;
   }
 
   .hero__intro {

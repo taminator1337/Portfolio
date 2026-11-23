@@ -33,6 +33,9 @@ på 375, 390, 1440 och 1728 px.
 - **Brytpunkter:** mobil följer 375-designen och fungerar upp till 390 px (iPhone 13/14).
   Mellanlägen, som surfplatta, anpassas. Desktop följer 1440-designen och är flytande upp till 1728 px
   (MacBook 16"). Över 1728 px centreras innehållet.
+  Anpassningar mellan 768 och 1199 px: Role/Period och artikeln i Case details får 6 kolumner var.
+  Rubriken "Digital Designer" får hela bredden så att den inte bryts under 1440 px.
+- **Radhöjder** följer Figmas avrundade värden (till exempel 19 px för 16 px Inter), så att höjderna stämmer exakt.
 - **Animationer** för öppna/stänga i Case details och i mobilmenyn. Respekterar
   `prefers-reduced-motion`.
 - **Tillgänglighet:** semantisk HTML, `aria-expanded` på knappar som fäller ut, synligt fokus och
