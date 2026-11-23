@@ -7,6 +7,7 @@
 :root {
   /* Färger */
   --text-primary: #000000;
+  --text-secondary: #484848;
   --background-primary: #ffffff;
   --border-primary: #000000;
   --placeholder: #d9d9d9;
@@ -21,6 +22,7 @@
   --text-body-lg: 16px;
   --text-body-md: 14px;
   --text-link-sm: 16px;
+  --text-link-lg: 40px;
 
   /* Radier – Mobile */
   --radius-l: 12px;
@@ -44,6 +46,7 @@
     --text-body-lg: 20px;
     --text-body-md: 16px;
     --text-link-sm: 20px;
+    --text-link-lg: 64px;
 
     /* Radier – Desktop */
     --radius-l: 16px;

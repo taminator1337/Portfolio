@@ -17,9 +17,28 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <div class="page">
+    <header class="site-header" data-nav>
+      <div class="site-header__bar">
+        <a class="site-header__name link-sm" href="index.html">Tamiko Nilsson</a>
+        <button class="site-header__toggle link link-sm" type="button"
+                aria-expanded="false" aria-controls="site-menu" data-nav-toggle>Meny</button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <div class="site-nav__inner">
+          <ul class="site-nav__list">
+            <!-- "Case" är dold tills vidare -->
+            <li><a class="site-nav__link link link-sm" href="#">About</a></li>
+            <li><a class="site-nav__link link link-sm" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
     <main>
       <section class="hero grid" aria-labelledby="hero-title">
         <h1 class="hero__title heading" id="hero-title">Digital Designer</h1>

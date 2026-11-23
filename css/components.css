@@ -1,5 +1,115 @@
 /* Komponenter */
 
+/* ---------- Navigation (Figma: "Navigation") ---------- */
+
+/* Mobil: namn + Meny-knapp, menyn fälls ut under */
+.site-header {
+  padding: var(--grid-margin);
+  background-color: var(--background-primary);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.site-header__toggle {
+  padding: 0;
+  text-align: left;
+}
+
+/* Utfällbar meny: animeras med grid-template-rows 0fr → 1fr */
+.site-nav {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms ease,
+    visibility 0s linear 300ms;
+}
+
+.site-nav__inner {
+  overflow: hidden;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 64px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 200ms ease,
+    transform 300ms ease;
+}
+
+.site-nav__link {
+  display: block;
+  font-size: var(--text-link-lg);
+}
+
+.site-header.is-open .site-nav {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 300ms ease,
+    visibility 0s;
+}
+
+.site-header.is-open .site-nav__list {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms ease 100ms,
+    transform 300ms ease;
+}
+
+/* Desktop: namn till vänster, länkar till höger på en rad */
+@media (min-width: 768px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--grid-margin);
+  }
+
+  .site-header__bar {
+    min-height: 0;
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .site-header.is-open .site-nav {
+    display: block;
+    visibility: visible;
+    transition: none;
+  }
+
+  .site-nav__inner {
+    overflow: visible;
+  }
+
+  .site-nav__list,
+  .site-header.is-open .site-nav__list {
+    flex-direction: row;
+    gap: 16px;
+    padding-top: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .site-nav__link {
+    font-size: var(--text-link-sm);
+  }
+}
+
 /* ---------- Hero (Figma: "Test") ---------- */
 
 .hero__title,
