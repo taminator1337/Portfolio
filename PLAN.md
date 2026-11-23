@@ -58,9 +58,11 @@ images/             ← platshållare tills riktiga bilder finns
 
 0. **Plan och repo.** Skapa repot, lägg till `PLAN.md`, `README.md` och `.gitignore`. Publicera på GitHub som öppet repo.
 1. **Grund.** Filstruktur, reset, typsnitt, tokens (färger, typografi, radier, grid) och baslayout.
-2. **Navigation.** Desktop och mobil, öppna/stäng-animation och länkar.
-3. **Contact me.** Rubrik, kopiera-mejl-knapp med copy-ikon och "Kopierat!" bredvid, LinkedIn-knapp.
-   Vänsterställd på desktop och högerställd på mobil.
+2. **Navigation.** Desktop och mobil, öppna/stäng-animation och länkar. "Case" är dold tills vidare.
+   About och Contact visas men har inga sidor än.
+3. **Contact me.** Rubrik och knapp som kopierar e-postadressen (tamikonilsson@proton.me) till
+   urklipp, med copy-ikon och "Kopierat!" bredvid. LinkedIn-knapp som länkar till
+   https://www.linkedin.com/in/tamikonilsson/. Vänsterställd på desktop och högerställd på mobil.
 4. **Startsida.** Hero ("Digital Designer"), "A selection of my work" och fyra Media cards som länkar till
    respektive case-sida.
 5. **Case-mall.** Case details (Open/Closed med animation och ikonbyte Eye/EyeClosed) och Case grid
@@ -76,5 +78,6 @@ images/             ← platshållare tills riktiga bilder finns
 - [ ] Hover-effekter läggs till i Figma.
 - [ ] About- och Contact-sidorna designas senare.
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
+- [ ] "Case" i menyn tas fram igen och får ett mål.
 - [ ] Beslut om GitHub Pages.
 - [ ] Riktiga bilder och texter till casen.
