@@ -353,7 +353,8 @@
   display: none;
 }
 
-.case-details.is-open .case-details__toggle .icon-eye-closed {
+.case-details.is-open .case-details__toggle .icon-eye-closed,
+.case-details.is-open .case-details__toggle-open {
   display: block;
 }
 

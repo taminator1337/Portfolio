@@ -73,6 +73,11 @@ images/             ← platshållare tills riktiga bilder finns
 7. **Responsiv finputs.** Kontroll på 375, 390, mellanlägen, 1440 och 1728. Pixeljämförelse mot Figma.
 8. **Kvalitet.** HTML/CSS-validering, tillgänglighet, test i Safari, Chrome och Firefox.
 
+## Status
+
+Steg 0–8 är klara (se git-loggen). Kvalitetskontrollen i steg 8 täckte HTML-struktur, CSS,
+konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Firefox är inte testade.
+
 ## Väntar på / senare
 
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
@@ -82,3 +87,5 @@ images/             ← platshållare tills riktiga bilder finns
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
 - [ ] Riktiga bilder och texter till casen.
+- [ ] About-länken pekar på `#` tills About-sidan finns.
+- [ ] Testa i Safari och Firefox.
