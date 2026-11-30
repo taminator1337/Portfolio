@@ -381,16 +381,23 @@
   margin-top: 24px;
 }
 
-/* Artikeln fälls ut med grid-template-rows 0fr → 1fr */
+/*
+  Artikeln fälls ut med grid-template-rows 0fr → 1fr. Texten tonas in och glider ner en liten bit.
+  Mjuk inbromsning (ease-out) så att rörelsen inte känns seg i slutet.
+*/
+.case-details {
+  --details-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --details-open: 500ms;
+  --details-close: 380ms;
+}
+
 .case-details__article {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
-  opacity: 0;
   transition:
-    grid-template-rows 400ms ease,
-    opacity 300ms ease,
-    visibility 0s linear 400ms;
+    grid-template-rows var(--details-close) var(--details-ease),
+    visibility 0s linear var(--details-close);
 }
 
 .case-details__article-inner {
@@ -402,6 +409,11 @@
   flex-direction: column;
   gap: 24px;
   padding-top: 24px;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 180ms ease,
+    transform var(--details-close) var(--details-ease);
 }
 
 .case-article strong {
@@ -419,6 +431,7 @@
   grid-column: 4 / span 3;
   justify-self: end;
   margin-top: 8px;
+  transition: margin-top var(--details-open) var(--details-ease);
 }
 
 .case-details__toggle-open,
@@ -430,17 +443,21 @@
 .case-details.is-open .case-details__article {
   grid-template-rows: 1fr;
   visibility: visible;
-  opacity: 1;
   transition:
-    grid-template-rows 400ms ease,
-    opacity 300ms ease 100ms,
+    grid-template-rows var(--details-open) var(--details-ease),
     visibility 0s;
 }
 
+.case-details.is-open .case-article {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms ease 60ms,
+    transform var(--details-open) var(--details-ease);
+}
+
+/* Öppet läge: bara EyeClosed-ikonen. Knappen sluter tätt om ikonen och står kvar till höger. */
 .case-details.is-open .case-details__toggle {
-  grid-column: 6;
-  justify-self: stretch;
-  justify-content: flex-start;
   margin-top: 16px;
 }
 

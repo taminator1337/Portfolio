@@ -32,9 +32,27 @@ document.querySelectorAll("[data-case-details]").forEach((details) => {
   if (!toggle) return;
 
   toggle.addEventListener("click", () => {
+    const before = toggle.getBoundingClientRect();
     const open = !details.classList.contains("is-open");
     details.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Knappen byter plats och innehåll. I stället för att hoppa glider den från sin gamla plats
+    // (högerkanten följs, eftersom knappen står till höger) och innehållet tonas in.
+    const after = toggle.getBoundingClientRect();
+    const dx = before.right - after.right;
+    const dy = before.top - after.top;
+    const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+    toggle.animate(
+      [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+      { duration: open ? 500 : 380, easing }
+    );
+    toggle.querySelectorAll(":scope > :not(.visually-hidden)").forEach((part) => {
+      part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease" });
+    });
   });
 });
 
