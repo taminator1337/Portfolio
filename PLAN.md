@@ -111,6 +111,11 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - Avvikelse på mobil: Figmas "Article + btn" har fast höjd 398 px men texten är 347 px. Sidan följer
   texten och blir därför 43 px kortare.
 
+### Uppdatering 2026-11-30 (Figma: övergång i Case details)
+
+- Show details / stäng följer prototypen i komponenten: Smart animate, Ease out, 300 ms åt båda
+  hållen. Höjden växer, texten tonas in på plats och knappen glider till sin nya plats och bredd.
+
 ## Väntar på / senare
 
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
