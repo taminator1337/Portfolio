@@ -99,9 +99,9 @@ if (copyButton && copyStatus) {
   });
 }
 
-// Case-filmerna spelas i loop utan ljud. Vid "minska rörelse" står de still på en bildruta.
+// Filmerna (case-korten och case-sidorna) spelas i loop utan ljud. Vid "minska rörelse" står de still på en bildruta.
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const caseVideos = document.querySelectorAll(".case-card video");
+const caseVideos = document.querySelectorAll("video[autoplay]");
 
 const updateVideos = () => {
   caseVideos.forEach((video) => {

@@ -44,38 +44,32 @@
 
       <!-- Case details -->
       <section class="case-details grid" aria-label="Case details" data-case-details>
-        <!-- Platshållare: byt mot <img src="…" alt="…"> -->
-        <div class="case-details__media media-card"></div>
+        <!-- Figma visar filmens första (vita) bildruta här -->
+        <div class="case-details__media media-card">
+          <video src="images/cases/stitches.mp4" width="1080" height="1350"
+                 autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        </div>
 
         <dl class="case-details__facts">
           <div class="case-details__fact">
             <dt class="body-md">Role</dt>
-            <dd class="body-lg-medium">UX, UI and product design</dd>
+            <dd class="body-lg-medium">UX, UI and product design + SoMe</dd>
           </div>
           <div class="case-details__fact">
             <dt class="body-md">Period</dt>
-            <dd class="body-lg-medium">Year</dd>
+            <dd class="body-lg-medium">2026</dd>
           </div>
         </dl>
-
-        <!-- Team (showTeam) är avstängt i designen. Ta bort kommentaren för att visa det:
-        <dl class="case-details__team body-md">
-          <dt>Team</dt>
-          <dd>Name</dd>
-          <dd>Name</dd>
-          <dd>Name</dd>
-        </dl>
-        -->
 
         <div class="case-details__article" id="stitches-article">
           <div class="case-details__article-inner">
             <div class="case-article body-md">
               <div>
-                <p><strong>THE CONTEXT.</strong> Morem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                <p><strong>THE CONTEXT.</strong> School project connected to the UN’s global environmental goals (11A, specifically).</p>
               </div>
               <div>
-                <p><strong>THE CONCEPT.</strong> Morem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.</p>
-                <p>Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel bibendum lorem. Morbi convallis convallis diam sit amet lacinia. Aliquam in elementum tellus.</p>
+                <p><strong>THE CONCEPT.</strong> Stitches in an app that connects people to exchange handicraft or materials in textiles to decrease waste from the fashion industry.</p>
+                <p>Users can sell their skills in knitting, crocheting or upscaling to repair worn out clothes. Don’t got any skills to sell? Don’t worry, if you don’t want your worn out textiles repaired, you can sell the material on Stitches’ market.</p>
               </div>
             </div>
           </div>
@@ -92,12 +86,28 @@
 
       <!-- Case grid -->
       <section class="case-grid" aria-label="Images">
-        <!-- Platshållare: byt mot <img src="…" alt="…"> i varje kort -->
-        <div class="case-grid__item--left media-card media-card--4x5"></div>
-        <p class="case-grid__text case-grid__text--first body-md">Case text</p>
-        <div class="case-grid__item--full media-card media-card--16x9"></div>
-        <p class="case-grid__text case-grid__text--second body-md">Case text</p>
-        <div class="case-grid__item--right media-card media-card--4x5"></div>
+        <div class="case-feature">
+          <div class="case-feature__media media-card media-card--4x5">
+            <img src="images/cases/stitches/phones.jpg"
+                 alt="Four phones showing the Stitches app: a stitcher profile, the feed, messages and the market"
+                 width="1536" height="1024" loading="lazy">
+          </div>
+          <p class="case-feature__text body-md">Find your favourite stitchers and get unique clothing while relieving the planet and supporting local talents</p>
+        </div>
+
+        <div class="case-grid__wide media-card media-card--16x9">
+          <video src="images/cases/stitches/stitches-case.mp4" poster="images/cases/stitches/stitches-case.jpg"
+                 width="1080" height="1350" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+
+        <div class="case-story case-story--quote">
+          <div class="case-story__media media-card media-card--4x5">
+            <img src="images/cases/stitches/portrait.jpg"
+                 alt="A person with red hair sitting on a stairway, holding a globe"
+                 width="1194" height="1800" loading="lazy">
+          </div>
+          <p class="case-story__quote subheading">Take a stand and join the revolution against fast fashion</p>
+        </div>
       </section>
     </main>
 

@@ -24,6 +24,7 @@ på 375, 390, 1440 och 1728 px.
 | Ikoner (ArrowUpRight, Copy, Eye, EyeClosed …) | `93:579` |
 | About + CV desktop / mobil | `194:1126` / `194:1122` (komponent `176:2462`) |
 | MIRA case desktop / mobil | `326:2638` / `326:2713` |
+| Stitches case desktop / mobil | `346:3047` / `346:3032` |
 
 ## Tekniska beslut
 
@@ -63,6 +64,7 @@ images/
   icons/            ← ikoner från Figma
   cases/            ← omslagsbilder och filmer till case-korten
     mira/           ← bilderna på MIRA-sidan
+    stitches/       ← bilder och film (stitches-case.mp4) på Stitches-sidan
   about/            ← bilderna på About-sidan (exporterade svartvita från Figma)
 ```
 
@@ -116,6 +118,14 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - Show details / stäng följer prototypen i komponenten: Smart animate, Ease out, 300 ms åt båda
   hållen. Höjden växer, texten tonas in på plats och knappen glider till sin nya plats och bredd.
 
+### Uppdatering 2026-11-30 (Figma: Stitches-sidan)
+
+- stitches.html har riktig text, bilder och två filmer. Överst spelas samma film som på case-kortet
+  (Figma visar dess första, vita bildruta). Den breda 16:9-rutan spelar stitches-case.mp4
+  (stickmönstret), med en stillbild från Figma som poster.
+- Under: 4:5-bild med text bredvid, bred film, och 4:5-bild med citatet i Satoshi.
+- Alla filmer med autoplay står still vid "minska rörelse".
+
 ## Väntar på / senare
 
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
@@ -126,5 +136,5 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - [ ] Contact-sidan designas senare (Contact-länken går till Contact me längst ner).
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
-- [ ] Riktiga bilder och texter på case-sidorna (MIRA klar).
+- [ ] Riktiga bilder och texter på case-sidorna (MIRA och Stitches klara).
 - [ ] Testa i Safari och Firefox.

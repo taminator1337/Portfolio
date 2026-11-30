@@ -742,6 +742,75 @@
   }
 }
 
+/* ---------- Case grid för Stitches (Figma: "Case Stitches" 346:3047 / 346:3032) ---------- */
+
+/* 4:5-bild med text. Mobil: bild över hela bredden, texten högerställd under. Desktop: text bredvid. */
+.case-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: var(--grid-gap);
+}
+
+.case-feature__media {
+  grid-column: 1 / -1;
+}
+
+/* Figma: bilden är beskuren med förskjutning åt vänster (left −8.71 %) */
+.case-feature__media img {
+  object-position: 10% 50%;
+}
+
+.case-feature__text {
+  grid-column: 3 / span 4;
+  grid-row: 2;
+  text-align: right;
+}
+
+/* Bild och citat. Mobil: bild (4 kolumner) och citatet högerställt under. */
+.case-story--quote {
+  row-gap: var(--grid-gap);
+}
+
+.case-story--quote .case-story__media {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+.case-story__quote {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: end;
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .case-feature__media {
+    grid-column: 1 / span 6;
+  }
+
+  .case-feature__text {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  /* Desktop: samma fyra rader som MIRA. Citatet slutar i botten av rad 2. */
+  .case-story--quote {
+    row-gap: var(--grid-gap);
+  }
+
+  .case-story--quote .case-story__media {
+    grid-column: 8 / span 5;
+    grid-row: 1 / -1;
+  }
+
+  .case-story__quote {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+  }
+}
+
 /* ---------- Hero (Figma: "Test") ---------- */
 
 .hero__title,
