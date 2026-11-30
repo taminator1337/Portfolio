@@ -27,7 +27,7 @@ på 375, 390, 1440 och 1728 px.
 
 ## Tekniska beslut
 
-- **Ren HTML + CSS.** Lite vanilla-JS (en fil) används bara där det krävs: mobilmenyn, Read more och
+- **Ren HTML + CSS.** Lite vanilla-JS (en fil) används bara där det krävs: mobilmenyn, Show details och
   kopiering av e-postadressen till urklipp. Kopiering går inte att göra utan JS.
 - **Designvariabler → CSS custom properties.** Figma-variablerna har en mobil- och en desktop-mode.
   De blir variabler på `:root` som byts i en media query:

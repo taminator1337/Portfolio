@@ -26,7 +26,7 @@ if (header) {
   });
 }
 
-// Case details: Read more växlar mellan State=Closed och State=Open
+// Case details: Show details växlar mellan State=Closed och State=Open
 document.querySelectorAll("[data-case-details]").forEach((details) => {
   const toggle = details.querySelector("[data-case-toggle]");
   if (!toggle) return;
