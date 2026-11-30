@@ -42,10 +42,12 @@
     <main>
       <h1 class="visually-hidden">MIRA Technology</h1>
 
-      <!-- Case details -->
-      <section class="case-details grid" aria-label="Case details" data-case-details>
-        <!-- Platshållare: byt mot <img src="…" alt="…"> -->
-        <div class="case-details__media media-card"></div>
+      <!-- Case details (öppen från start, som i Figma) -->
+      <section class="case-details grid is-open" aria-label="Case details" data-case-details>
+        <div class="case-details__media media-card">
+          <img src="images/cases/mira/hero.jpg" alt="The MIRA logo over a room stripped down for renovation"
+               width="2000" height="1500">
+        </div>
 
         <dl class="case-details__facts">
           <div class="case-details__fact">
@@ -54,35 +56,29 @@
           </div>
           <div class="case-details__fact">
             <dt class="body-md">Period</dt>
-            <dd class="body-lg-medium">Year</dd>
+            <dd class="body-lg-medium">2025-2026</dd>
           </div>
         </dl>
-
-        <!-- Team (showTeam) är avstängt i designen. Ta bort kommentaren för att visa det:
-        <dl class="case-details__team body-md">
-          <dt>Team</dt>
-          <dd>Name</dd>
-          <dd>Name</dd>
-          <dd>Name</dd>
-        </dl>
-        -->
 
         <div class="case-details__article" id="mira-article">
           <div class="case-details__article-inner">
             <div class="case-article body-md">
               <div>
-                <p><strong>THE CONTEXT.</strong> Morem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                <p><strong>THE CONTEXT.</strong> Complete redesign at an early stage start-up of their MVP after discovering several issues with usability.<br>
+                Designing the platform for both desktop and mobile from scratch to first version ready to launch.</p>
               </div>
               <div>
-                <p><strong>THE CONCEPT.</strong> Morem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.</p>
-                <p>Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel bibendum lorem. Morbi convallis convallis diam sit amet lacinia. Aliquam in elementum tellus.</p>
+                <p><strong>THE CONCEPT.</strong> MIRA is a new groundbreaking tool for environmental consultants, property owners and demolition workers.<br><br>
+                Employers in demolition suffer consequences of dangerous waste due to a gap in communication and tracing. MIRA aims to create an easier and seamless workflow for consultants, better documentation and communication between the different roles<br>
+                co-operating in the same project on a shared platform.</p>
+                <p>The platform is a digitalisation of a, until now, complex analog workflow.</p>
               </div>
             </div>
           </div>
         </div>
 
         <button class="case-details__toggle button" type="button"
-                aria-expanded="false" aria-controls="mira-article" data-case-toggle>
+                aria-expanded="true" aria-controls="mira-article" data-case-toggle>
           <span class="case-details__toggle-closed">Read more</span>
           <span class="case-details__toggle-open visually-hidden">Read less</span>
           <img class="button__icon icon-eye" src="images/icons/eye.svg" width="24" height="24" alt="">
@@ -92,12 +88,34 @@
 
       <!-- Case grid -->
       <section class="case-grid" aria-label="Images">
-        <!-- Platshållare: byt mot <img src="…" alt="…"> i varje kort -->
-        <div class="case-grid__item--left media-card media-card--4x5"></div>
-        <p class="case-grid__text case-grid__text--first body-md">Case text</p>
-        <div class="case-grid__item--full media-card media-card--16x9"></div>
-        <p class="case-grid__text case-grid__text--second body-md">Case text</p>
-        <div class="case-grid__item--right media-card media-card--4x5"></div>
+        <!-- Mobil: telefonbilden går att svepa i sidled och rullar långsamt av sig själv -->
+        <div class="phone-roll" data-phone-roll>
+          <div class="phone-roll__track" role="region" aria-label="App screens">
+            <div class="phone-roll__card media-card media-card--16x9">
+              <img src="images/cases/mira/phones.png"
+                   alt="Four phone screens from the MIRA app: the project list, a project overview, a floor plan and a checklist"
+                   width="2337" height="1142" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="case-grid__wide media-card media-card--16x9">
+          <img src="images/cases/mira/desktop.jpg"
+               alt="The MIRA desktop app showing all projects in one place"
+               width="2200" height="1237" loading="lazy">
+        </div>
+
+        <div class="case-story">
+          <p class="case-story__intro body-md">User research found that there was more than the original one target group that would benefit from the platform MIRA was to provide.</p>
+          <div class="case-story__media media-card media-card--4x5">
+            <img src="images/cases/mira/research.jpg" alt="" width="1800" height="1192" loading="lazy">
+          </div>
+          <div class="case-story__middle body-md">
+            <p>To correct the usability issues found in the MVP, I went on a field-study to get a thorough understanding of the consultants workflow and which issues they deal with.</p>
+            <p>Soon after the new version got launched MIRA acquired its first paying clients.</p>
+          </div>
+          <p class="case-story__outro body-md">During my time at MIRA I was the sole designer at the company and had full responsibility of UX, UI and product design. Working closely with the developer and founder.</p>
+        </div>
       </section>
     </main>
 

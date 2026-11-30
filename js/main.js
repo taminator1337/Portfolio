@@ -100,3 +100,79 @@ const updateVideos = () => {
 
 updateVideos();
 reducedMotion.addEventListener("change", updateVideos);
+
+// MIRA: telefonbilden på mobil. Går att svepa i sidled och rullar långsamt fram och tillbaka.
+// Stannar en stund när man själv rör den. Vid "minska rörelse" rullar den inte av sig själv.
+document.querySelectorAll("[data-phone-roll]").forEach((roll) => {
+  const track = roll.querySelector(".phone-roll__track");
+  const speed = 24; // px per sekund
+  let pos = 0;
+  let direction = 1;
+  let last = 0;
+  let pausedUntil = 0;
+  let visible = false;
+  let frame = null;
+
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+  // Den vita toningen till vänster tonas in när bilden har rullat bort sin egen toning
+  const updateFade = () => {
+    const fade = Math.min(1, track.scrollLeft / (track.clientWidth * 0.36));
+    roll.style.setProperty("--roll-fade", fade.toFixed(3));
+  };
+
+  // Går bara att nå med tangentbordet när bilden faktiskt kan rulla (mobil)
+  const updateFocus = () => {
+    if (maxScroll() > 0) track.tabIndex = 0;
+    else track.removeAttribute("tabindex");
+  };
+
+  const step = (now) => {
+    frame = null;
+    if (!visible || reducedMotion.matches || maxScroll() <= 0) {
+      last = 0;
+      return;
+    }
+    if (now < pausedUntil || !last) {
+      pos = track.scrollLeft; // fortsätt där man släppte
+    } else {
+      const max = maxScroll();
+      pos += direction * speed * ((now - last) / 1000);
+      if (pos >= max || pos <= 0) {
+        pos = Math.min(Math.max(pos, 0), max);
+        direction = pos > 0 ? -1 : 1;
+        pausedUntil = now + 1500; // vila vid kanterna
+      }
+      track.scrollLeft = pos;
+    }
+    last = now;
+    frame = requestAnimationFrame(step);
+  };
+
+  const start = () => {
+    if (!frame) frame = requestAnimationFrame(step);
+  };
+
+  const pause = () => {
+    pausedUntil = performance.now() + 4000;
+  };
+
+  ["pointerdown", "touchstart", "touchmove", "wheel", "keydown"].forEach((type) => {
+    track.addEventListener(type, pause, { passive: true });
+  });
+  track.addEventListener("scroll", updateFade, { passive: true });
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) start();
+  }).observe(roll);
+
+  window.addEventListener("resize", () => {
+    updateFocus();
+    start();
+  });
+  reducedMotion.addEventListener("change", start);
+
+  updateFocus();
+  updateFade();
+});

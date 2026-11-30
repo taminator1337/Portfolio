@@ -581,6 +581,155 @@
   }
 }
 
+/* ---------- Case grid för MIRA (Figma: "Case" 326:2638 / 326:2713) ---------- */
+
+/*
+  Telefonbilden (Figma: Grid med Media card 16:9, object-contain).
+  Mobil: kortet är 525px brett på 375 (bredare än skärmen). Det går att svepa i sidled och
+  rullar långsamt fram och tillbaka (js/main.js). Den vita toningen till vänster ligger kvar
+  medan bilden rullar.
+*/
+.phone-roll {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-inline: calc(-1 * var(--grid-margin));
+}
+
+.phone-roll__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-inline: var(--grid-margin);
+}
+
+.phone-roll__track::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-roll__track:focus-visible {
+  outline: 2px solid var(--border-primary);
+  outline-offset: -2px;
+}
+
+.phone-roll__card {
+  flex: none;
+  width: calc(100% * 525 / 359);
+  background-color: var(--background-primary);
+}
+
+.phone-roll__card img {
+  object-fit: contain;
+}
+
+/* Vit toning till vänster. Den tonas in när bilden har rullat (bilden har en egen toning från start). */
+.phone-roll::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 36%;
+  background: linear-gradient(to right, var(--background-primary) var(--grid-margin), rgb(255 255 255 / 0));
+  opacity: var(--roll-fade, 0);
+  pointer-events: none;
+}
+
+/* Bred bild. Figma: tom "Article" under bilden (padding = grid-margin) */
+.case-grid__wide {
+  grid-column: 1 / -1;
+  margin-bottom: calc(var(--grid-gap) + var(--grid-margin));
+}
+
+/* Text och 4:5-bild. Mobil: text, bild + text, text med 32px mellan raderna */
+.case-story {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 32px;
+}
+
+.case-story__intro,
+.case-story__outro {
+  grid-column: 1 / -1;
+}
+
+.case-story__media {
+  grid-column: 1 / span 3;
+  grid-row: 2;
+}
+
+.case-story__middle {
+  grid-column: 4 / span 3;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--grid-gap); /* minsta avstånd när texten fyller hela höjden */
+}
+
+.case-story__outro {
+  grid-row: 3;
+}
+
+@media (min-width: 768px) {
+  .phone-roll {
+    margin-inline: 0;
+  }
+
+  .phone-roll__track {
+    overflow: visible;
+    padding-inline: 0;
+  }
+
+  .phone-roll__card {
+    width: 100%;
+  }
+
+  .phone-roll::after {
+    content: none;
+  }
+
+  /* Desktop: fyra lika höga rader bredvid bilden (Figma: grid-rows 4 × 1fr, bildens höjd) */
+  .case-story {
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    row-gap: var(--grid-gap);
+  }
+
+  .case-story__media {
+    grid-column: 8 / span 5;
+    grid-row: 1 / -1;
+  }
+
+  .case-story__intro {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .case-story__middle {
+    grid-column: 4 / span 4;
+    grid-row: 2;
+    text-align: right;
+  }
+
+  .case-story__outro {
+    grid-column: 1 / span 4;
+    grid-row: 4;
+    align-self: center;
+  }
+}
+
+/* Surfplatta och liten laptop (768–1199px): bredare textkolumner så att raderna inte blir för korta */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .case-story__intro,
+  .case-story__outro {
+    grid-column: 1 / span 6;
+  }
+
+  .case-story__middle {
+    grid-column: 2 / span 6;
+  }
+}
+
 /* ---------- Hero (Figma: "Test") ---------- */
 
 .hero__title,

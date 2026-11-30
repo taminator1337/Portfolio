@@ -23,6 +23,7 @@ på 375, 390, 1440 och 1728 px.
 | Link (Default/Hover, S/L) | `30:71` |
 | Ikoner (ArrowUpRight, Copy, Eye, EyeClosed …) | `93:579` |
 | About + CV desktop / mobil | `194:1126` / `194:1122` (komponent `176:2462`) |
+| MIRA case desktop / mobil | `326:2638` / `326:2713` |
 
 ## Tekniska beslut
 
@@ -61,6 +62,7 @@ js/
 images/
   icons/            ← ikoner från Figma
   cases/            ← omslagsbilder och filmer till case-korten
+    mira/           ← bilderna på MIRA-sidan
   about/            ← bilderna på About-sidan (exporterade svartvita från Figma)
 ```
 
@@ -99,6 +101,16 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - Avstånd som inte är variabler i Figma än (8/4/16 px i kortet, 47/59/73/91 px i hover-läget)
   är hårdkodade med kommentarer. De byts mot variabler när de finns i Figma.
 
+### Uppdatering 2026-11-30 (Figma: MIRA-sidan)
+
+- mira.html har riktig text och riktiga bilder. Case details är öppen från start, som i Figma.
+- Telefonbilden: på desktop en bred 16:9-bild. På mobil är den bredare än skärmen, går att svepa
+  i sidled och rullar långsamt fram och tillbaka. Den vita toningen till vänster ligger kvar när
+  bilden rullar. Rullningen pausar när man rör bilden och är avstängd vid "minska rörelse".
+- Under telefonbilden: bred bild och sedan text bredvid en 4:5-bild (fyra lika höga rader på desktop).
+- Avvikelse på mobil: Figmas "Article + btn" har fast höjd 398 px men texten är 347 px. Sidan följer
+  texten och blir därför 43 px kortare.
+
 ## Väntar på / senare
 
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
@@ -109,5 +121,5 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - [ ] Contact-sidan designas senare (Contact-länken går till Contact me längst ner).
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
-- [ ] Riktiga bilder och texter på case-sidorna.
+- [ ] Riktiga bilder och texter på case-sidorna (MIRA klar).
 - [ ] Testa i Safari och Firefox.
