@@ -598,3 +598,145 @@
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- About (Figma: "About", sidan "About + CV") ---------- */
+
+/* Mobil: allt i en kolumn */
+.about > * {
+  grid-column: 1 / -1;
+}
+
+.about__outside {
+  text-align: right;
+}
+
+/* Två bilder bredvid varandra. Figma: 150 × 155 px på mobil, radie 16px på båda brytpunkterna. */
+.about__photos {
+  display: flex;
+  gap: 8px;
+  padding-block: 24px;
+}
+
+.about__photos img {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 150 / 155;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.about__section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 16px;
+}
+
+.about__section:last-child {
+  grid-column: 1 / span 5;
+}
+
+.about__heading {
+  color: var(--text-secondary);
+}
+
+.about__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__list--work {
+  gap: 40px;
+}
+
+.about__list--education {
+  gap: 24px;
+}
+
+.about__role {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about__role-title,
+.about__school {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about__role-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about__bullets li::before {
+  content: "• ";
+}
+
+/*
+  Desktop: introtexten till vänster, "outside of work" och bilderna till höger.
+  Rubrikerna ligger i kolumn 1–3 och innehållet i kolumn 4–7.
+*/
+@media (min-width: 768px) {
+  .about__intro {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .about__outside {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+  }
+
+  .about__photos {
+    grid-column: 7 / span 6;
+    grid-row: 3;
+    gap: 16px;
+    padding-block: 32px;
+  }
+
+  .about__photos img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    aspect-ratio: 340 / 351;
+  }
+
+  .about__section,
+  .about__section:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    gap: var(--grid-gap);
+    align-items: start;
+    padding-block: 60px;
+  }
+
+  .about__heading {
+    grid-column: 1 / span 3;
+  }
+
+  .about__list {
+    grid-column: 4 / span 4;
+  }
+
+  .about__list--work {
+    gap: 82px;
+  }
+}
+
+/* Surfplatta och liten laptop (768–1199px): bredare textkolumn så att listorna inte blir för smala */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .about__list {
+    grid-column: 4 / span 6;
+  }
+}

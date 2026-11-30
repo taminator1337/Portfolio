@@ -22,6 +22,7 @@ på 375, 390, 1440 och 1728 px.
 | Case-kort mobil | `269:1849` |
 | Link (Default/Hover, S/L) | `30:71` |
 | Ikoner (ArrowUpRight, Copy, Eye, EyeClosed …) | `93:579` |
+| About + CV desktop / mobil | `194:1126` / `194:1122` (komponent `176:2462`) |
 
 ## Tekniska beslut
 
@@ -47,6 +48,7 @@ på 375, 390, 1440 och 1728 px.
 
 ```
 index.html
+about.html
 mira.html, stitches.html, alpha-leap.html,
 ride-and-roast.html, embra.html, libras-hundhjalp.html
 css/
@@ -58,7 +60,8 @@ js/
   main.js
 images/
   icons/            ← ikoner från Figma
-  cases/            ← omslagsbilder till case-korten
+  cases/            ← omslagsbilder och filmer till case-korten
+  about/            ← bilderna på About-sidan (exporterade svartvita från Figma)
 ```
 
 ## Steg
@@ -102,9 +105,9 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - [ ] Copy-ikon på desktop-knappen uppdateras i Figma (jag bygger den med copy-ikon redan nu).
 - [x] Hover-effekter på case-korten (övriga hover-effekter, t.ex. knappar, när de finns i Figma).
 - [ ] Avståndsvariablerna för case-korten läggs in i Figma.
-- [ ] About- och Contact-sidorna designas senare.
+- [x] About-sidan (about.html) byggd från "About + CV".
+- [ ] Contact-sidan designas senare (Contact-länken går till Contact me längst ner).
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
 - [ ] Riktiga bilder och texter på case-sidorna.
-- [ ] About-länken pekar på `#` tills About-sidan finns.
 - [ ] Testa i Safari och Firefox.

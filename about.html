@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About – Tamiko Nilsson</title>
+  <meta name="description" content="About Tamiko Nilsson, digital designer: work experience and education.">
+
+  <!-- Typsnitt: Satoshi (Fontshare) och Inter (Google Fonts) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header" data-nav>
+      <div class="site-header__bar">
+        <a class="site-header__name link-sm" href="index.html">Tamiko Nilsson</a>
+        <button class="site-header__toggle link link-sm" type="button"
+                aria-expanded="false" aria-controls="site-menu" lang="sv" data-nav-toggle>Meny</button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <div class="site-nav__inner">
+          <ul class="site-nav__list">
+            <!-- "Case" är dold tills vidare -->
+            <li><a class="site-nav__link link link-sm" href="about.html" aria-current="page">About</a></li>
+            <li><a class="site-nav__link link link-sm" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="about grid">
+      <h1 class="visually-hidden">About</h1>
+
+      <p class="about__intro body-lg">Digital designer<br>creating user centered experiences and products</p>
+      <p class="about__outside body-lg">outside of work<br>I am currently a lvl 28 undead disc priest</p>
+
+      <div class="about__photos">
+        <img src="images/about/tamiko.jpg" alt="Tamiko Nilsson, black and white photo" width="680" height="702">
+        <img src="images/about/undead-priest.jpg" alt="Tamiko’s game character, an undead priest" width="680" height="702">
+      </div>
+
+      <section class="about__section" aria-labelledby="work-title">
+        <h2 class="about__heading subheading" id="work-title">Work experience</h2>
+        <div class="about__list about__list--work">
+          <article class="about__role">
+            <div class="about__role-title body-lg-medium">
+              <p>2025-2026</p>
+              <h3>Product designer, UX &amp; UI</h3>
+            </div>
+            <div class="about__role-details body-md">
+              <p>Sole designer at MIRA with full responsibility of the design process.</p>
+              <ul class="about__bullets">
+                <li>Redesigned the entire MVP to the current version of the product. A heuristic evaluation I did at the start of my internship led to this decision.</li>
+                <li>UX research, including interviews, user tests and a field study, which led to important insights in user flow, user needs and strategy.</li>
+                <li>Impact mapping to help strategic direction and prioritising.</li>
+                <li>Prototypes and presentations for stakeholders.</li>
+                <li>Close collaboration and communication with the developer and founder.</li>
+                <li>Setting up the designsystem for MIRA.</li>
+                <li>Creating and planning content for social media.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="about__role">
+            <div class="about__role-title body-lg-medium">
+              <p>2025</p>
+              <h3>UX-designer</h3>
+            </div>
+            <div class="about__role-details body-md">
+              <p>Intern at Intraservice, Göteborgs Stad</p>
+              <ul class="about__bullets">
+                <li>Designed the “leave now” function for sensitive pages such as pages with information about violence at home. The final design was based on research and carefully balancing pros and cons with each decision.</li>
+                <li>UX research on the event calendar. Research included heuristic evaluation, external environmental analysis, user interviews, user testing and thematic analysis.</li>
+                <li>Presented research findings for the team and conducted a workshop to discuss solutions to issues found in the research.</li>
+                <li>Started the work of moving and rebuilding the design system from Storybook to Figma.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about__section" aria-labelledby="education-title">
+        <h2 class="about__heading subheading" id="education-title">Education</h2>
+        <div class="about__list about__list--education">
+          <div class="about__school">
+            <h3 class="body-lg-medium">Digital Designer</h3>
+            <p class="body-md">YRGO, Gothenburg</p>
+          </div>
+          <div class="about__school">
+            <h3 class="body-lg-medium">UX-designer</h3>
+            <p class="body-md">IT-Högskolan, Gothenburg</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title heading" id="contact-title">Contact me</h2>
+      <div class="contact__buttons">
+        <div class="contact__copy">
+          <button class="button" type="button" data-copy-email="tamikonilsson@proton.me">
+            Copy my email to clipboard
+            <img class="button__icon" src="images/icons/copy.svg" width="24" height="24" alt="">
+          </button>
+          <span class="contact__status body-lg" role="status" lang="sv" data-copy-status></span>
+        </div>
+        <a class="button" href="https://www.linkedin.com/in/tamikonilsson/" target="_blank" rel="noopener">
+          LinkedIn
+          <img class="button__icon" src="images/icons/arrow-up-right.svg" width="24" height="24" alt="">
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
