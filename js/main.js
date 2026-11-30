@@ -77,3 +77,26 @@ if (copyButton && copyStatus) {
     }, 3000);
   });
 }
+
+// Case-filmerna spelas i loop utan ljud. Vid "minska rörelse" står de still på en bildruta.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const caseVideos = document.querySelectorAll(".case-card video");
+
+const updateVideos = () => {
+  caseVideos.forEach((video) => {
+    if (reducedMotion.matches) {
+      video.pause();
+      // Filmer utan stillbild visar en bildruta från mitten (Stitches börjar helt vitt)
+      if (!video.poster) {
+        const showMiddle = () => { video.currentTime = video.duration / 2; };
+        if (video.readyState >= 1) showMiddle();
+        else video.addEventListener("loadedmetadata", showMiddle, { once: true });
+      }
+    } else {
+      video.play().catch(() => {});
+    }
+  });
+};
+
+updateVideos();
+reducedMotion.addEventListener("change", updateVideos);

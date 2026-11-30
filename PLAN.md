@@ -90,6 +90,8 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
   med mus blir bilden suddig vid hover och texten glider in ovanpå (även vid tangentbordsfokus).
   Pekskärmar utan hover får mobilvarianten med text under bilden.
 - Case grid: "Case text" bredvid 4:5-bilderna.
+- Alpha Leap och Stitches har filmer (MP4) som spelas i loop utan ljud. Med "minska rörelse"
+  påslaget står de still på en bildruta.
 - Hero: introtexten spänner över alla 12 kolumner.
 - Avstånd som inte är variabler i Figma än (8/4/16 px i kortet, 47/59/73/91 px i hover-läget)
   är hårdkodade med kommentarer. De byts mot variabler när de finns i Figma.
@@ -99,7 +101,6 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
 - [ ] Copy-ikon på desktop-knappen uppdateras i Figma (jag bygger den med copy-ikon redan nu).
 - [x] Hover-effekter på case-korten (övriga hover-effekter, t.ex. knappar, när de finns i Figma).
-- [ ] Bild till Stitches (visas som grå platshållare tills vidare).
 - [ ] Avståndsvariablerna för case-korten läggs in i Figma.
 - [ ] About- och Contact-sidorna designas senare.
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
