@@ -812,6 +812,61 @@
   }
 }
 
+/* ---------- Case grid för Alpha Leap (Figma: "Case Alpha Leap" 363:3397 / 363:3383) ---------- */
+
+/* Grå bisats i artikeln. Figma: #6a6969 (ingen variabel än). */
+.case-article__aside {
+  color: #6a6969;
+}
+
+/* Spegelvänd case-feature: bilden till höger på desktop, texten till vänster. */
+.case-feature--reverse {
+  padding-bottom: 16px; /* Figma: pb 16 på mobil */
+}
+
+.case-feature--reverse .case-feature__media {
+  grid-column: 1 / span 4;
+}
+
+/* Figma: bilden förskjuten åt vänster (left −39.98 %) */
+.case-feature--reverse .case-feature__media img {
+  object-position: 60% 50%;
+}
+
+.case-feature--reverse .case-feature__text {
+  grid-column: 2 / span 5;
+}
+
+/* Laptopbilden: hela bilden syns (contain) i en ruta med Figmas mått */
+.case-grid__showcase {
+  grid-column: 1 / -1;
+  aspect-ratio: 359 / 203.375;
+  background-color: transparent;
+}
+
+.case-grid__showcase img {
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .case-feature--reverse {
+    padding-bottom: 0;
+  }
+
+  .case-feature--reverse .case-feature__media {
+    grid-column: 7 / span 6;
+  }
+
+  .case-feature--reverse .case-feature__text {
+    grid-column: 1 / span 4;
+    text-align: left;
+  }
+
+  .case-grid__showcase {
+    aspect-ratio: 1408 / 838;
+  }
+}
+
 /* ---------- Hero (Figma: "Test") ---------- */
 
 .hero__title,

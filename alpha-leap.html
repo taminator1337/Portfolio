@@ -44,38 +44,32 @@
 
       <!-- Case details -->
       <section class="case-details grid" aria-label="Case details" data-case-details>
-        <!-- Platshållare: byt mot <img src="…" alt="…"> -->
-        <div class="case-details__media media-card"></div>
+        <!-- Figma visar filmens första bildruta här -->
+        <div class="case-details__media media-card">
+          <video src="images/cases/alpha-leap.mp4" poster="images/cases/alpha-leap.jpg" width="1920" height="1074"
+                 autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        </div>
 
         <dl class="case-details__facts">
           <div class="case-details__fact">
             <dt class="body-md">Role</dt>
-            <dd class="body-lg-medium">UX, UI and product design</dd>
+            <dd class="body-lg-medium">UX/UI &amp; Brand design</dd>
           </div>
           <div class="case-details__fact">
             <dt class="body-md">Period</dt>
-            <dd class="body-lg-medium">Year</dd>
+            <dd class="body-lg-medium">2025</dd>
           </div>
         </dl>
-
-        <!-- Team (showTeam) är avstängt i designen. Ta bort kommentaren för att visa det:
-        <dl class="case-details__team body-md">
-          <dt>Team</dt>
-          <dd>Name</dd>
-          <dd>Name</dd>
-          <dd>Name</dd>
-        </dl>
-        -->
 
         <div class="case-details__article" id="alpha-leap-article">
           <div class="case-details__article-inner">
             <div class="case-article body-md">
               <div>
-                <p><strong>THE CONTEXT.</strong> Morem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                <p><strong>THE CONTEXT.</strong> Rebranding Alpha Leap was a competition during school where the winner got to apply their design on their live website. <span class="case-article__aside">(I didn’t win, but got an honourable mention)</span></p>
               </div>
               <div>
-                <p><strong>THE CONCEPT.</strong> Morem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.</p>
-                <p>Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus nisl, eu tempor urna. Curabitur vel bibendum lorem. Morbi convallis convallis diam sit amet lacinia. Aliquam in elementum tellus.</p>
+                <p><strong>THE CONCEPT.</strong> The brief described a company which wanted to distrupt the current feeling of AI and make it feel more available and approachable to non-tech oriented clients.</p>
+                <p>Alpha Leap’s belief is that AI should be for everyone, not just the people in the tech industry.</p>
               </div>
             </div>
           </div>
@@ -92,12 +86,26 @@
 
       <!-- Case grid -->
       <section class="case-grid" aria-label="Images">
-        <!-- Platshållare: byt mot <img src="…" alt="…"> i varje kort -->
-        <div class="case-grid__item--left media-card media-card--4x5"></div>
-        <p class="case-grid__text case-grid__text--first body-md">Case text</p>
-        <div class="case-grid__item--full media-card media-card--16x9"></div>
-        <p class="case-grid__text case-grid__text--second body-md">Case text</p>
-        <div class="case-grid__item--right media-card media-card--4x5"></div>
+        <div class="case-grid__wide media-card media-card--16x9">
+          <img src="images/cases/alpha-leap/lanyard.jpg"
+               alt="An Alpha Leap lanyard and badge with the line “Building tomorrow together”"
+               width="2816" height="1584" loading="lazy">
+        </div>
+
+        <div class="case-feature case-feature--reverse">
+          <div class="case-feature__media media-card media-card--4x5">
+            <img src="images/cases/alpha-leap/billboard.jpg"
+                 alt="An Alpha Leap billboard at night showing two hands and the words “Closing gaps”"
+                 width="2400" height="1800" loading="lazy">
+          </div>
+          <p class="case-feature__text body-md">To bring a more humane feel to an AI consultancy the focus was on a soft palette and imagery with the intention of reminding us of the human connections.</p>
+        </div>
+
+        <div class="case-grid__showcase media-card">
+          <img src="images/cases/alpha-leap/laptop.png"
+               alt="The new Alpha Leap website on a laptop: “Empowering humans by democratizing AI”"
+               width="2400" height="1483" loading="lazy">
+        </div>
       </section>
     </main>
 

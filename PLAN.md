@@ -25,6 +25,7 @@ på 375, 390, 1440 och 1728 px.
 | About + CV desktop / mobil | `194:1126` / `194:1122` (komponent `176:2462`) |
 | MIRA case desktop / mobil | `326:2638` / `326:2713` |
 | Stitches case desktop / mobil | `346:3047` / `346:3032` |
+| Alpha Leap case desktop / mobil | `363:3397` / `363:3383` |
 
 ## Tekniska beslut
 
@@ -65,6 +66,7 @@ images/
   cases/            ← omslagsbilder och filmer till case-korten
     mira/           ← bilderna på MIRA-sidan
     stitches/       ← bilder och film (stitches-case.mp4) på Stitches-sidan
+    alpha-leap/     ← bilderna på Alpha Leap-sidan
   about/            ← bilderna på About-sidan (exporterade svartvita från Figma)
 ```
 
@@ -127,6 +129,13 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
   (centrerat på desktop, högerställt på mobil).
 - Alla filmer med autoplay står still vid "minska rörelse".
 
+### Uppdatering 2026-11-30 (Figma: Alpha Leap-sidan)
+
+- alpha-leap.html har riktig text och bilder. Överst spelas samma film som på case-kortet (Figma visar
+  dess första bildruta). Under: bred bild (badge), 4:5-bild till höger med text till vänster, och
+  laptopbilden som visas hel (contain).
+- Den grå bisatsen i artikeln har färgen #6a6969 direkt från Figma (ingen variabel än).
+
 ## Väntar på / senare
 
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
@@ -137,5 +146,5 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - [ ] Contact-sidan designas senare (Contact-länken går till Contact me längst ner).
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
-- [ ] Riktiga bilder och texter på case-sidorna (MIRA och Stitches klara).
+- [ ] Riktiga bilder och texter på case-sidorna (MIRA, Stitches och Alpha Leap klara).
 - [ ] Testa i Safari och Firefox.
