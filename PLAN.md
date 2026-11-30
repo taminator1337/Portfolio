@@ -123,7 +123,8 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 - stitches.html har riktig text, bilder och två filmer. Överst spelas samma film som på case-kortet
   (Figma visar dess första, vita bildruta). Den breda 16:9-rutan spelar stitches-case.mp4
   (stickmönstret), med en stillbild från Figma som poster.
-- Under: 4:5-bild med text bredvid, bred film, och 4:5-bild med citatet i Satoshi.
+- Under: 4:5-bild med text bredvid, bred film, och 4:5-bild med citatet i Satoshi
+  (centrerat på desktop, högerställt på mobil).
 - Alla filmer med autoplay står still vid "minska rörelse".
 
 ## Väntar på / senare
