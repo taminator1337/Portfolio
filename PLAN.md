@@ -10,7 +10,7 @@ på 375, 390, 1440 och 1728 px.
 
 | Vy | Figma-nod |
 |---|---|
-| Startsida desktop (1440) | `158:2151` |
+| Startsida desktop (1440) | `269:2120` |
 | Startsida mobil (375) | `158:2146` |
 | Case desktop (1440) | `158:2223` |
 | Case mobil (375) | `158:2218` |
@@ -18,6 +18,8 @@ på 375, 390, 1440 och 1728 px.
 | Case details (Open/Closed × Desktop/Mobile) | `96:1392` |
 | Case grid | `114:1852` |
 | Media card (16:9, 4:5, 5:4) | `45:356` |
+| Case-kort desktop (Default/Hover): MIRA, Stitches, Alpha Leap, Ride & Roast, Embra, Libras Hundhjälp | `252:1752`, `252:1730`, `250:1321`, `242:1681`, `260:1798`, `260:1774` |
+| Case-kort mobil | `269:1849` |
 | Link (Default/Hover, S/L) | `30:71` |
 | Ikoner (ArrowUpRight, Copy, Eye, EyeClosed …) | `93:579` |
 
@@ -45,7 +47,8 @@ på 375, 390, 1440 och 1728 px.
 
 ```
 index.html
-case-1.html … case-4.html
+mira.html, stitches.html, alpha-leap.html,
+ride-and-roast.html, embra.html, libras-hundhjalp.html
 css/
   reset.css
   tokens.css        ← variabler från Figma
@@ -53,7 +56,9 @@ css/
   components.css    ← nav, knappar, media card, case details, contact
 js/
   main.js
-images/             ← platshållare tills riktiga bilder finns
+images/
+  icons/            ← ikoner från Figma
+  cases/            ← omslagsbilder till case-korten
 ```
 
 ## Steg
@@ -78,14 +83,27 @@ images/             ← platshållare tills riktiga bilder finns
 Steg 0–8 är klara (se git-loggen). Kvalitetskontrollen i steg 8 täckte HTML-struktur, CSS,
 konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Firefox är inte testade.
 
+### Uppdatering 2026-11-30 (Figma: hover på case-korten)
+
+- Sex case i stället för fyra. Case-sidorna heter efter caset (mira.html …).
+- Startsidan: riktiga omslagsbilder. På mobil står titel och kundnamn under bilden. På desktop
+  med mus blir bilden suddig vid hover och texten glider in ovanpå (även vid tangentbordsfokus).
+  Pekskärmar utan hover får mobilvarianten med text under bilden.
+- Case grid: "Case text" bredvid 4:5-bilderna.
+- Hero: introtexten spänner över alla 12 kolumner.
+- Avstånd som inte är variabler i Figma än (8/4/16 px i kortet, 47/59/73/91 px i hover-läget)
+  är hårdkodade med kommentarer. De byts mot variabler när de finns i Figma.
+
 ## Väntar på / senare
 
 - [ ] **Påminnelse:** gör en variant av kopiera-knappen för läget "kopierat". Fram till dess visas "Kopierat!" bredvid knappen.
 - [ ] Copy-ikon på desktop-knappen uppdateras i Figma (jag bygger den med copy-ikon redan nu).
-- [ ] Hover-effekter läggs till i Figma.
+- [x] Hover-effekter på case-korten (övriga hover-effekter, t.ex. knappar, när de finns i Figma).
+- [ ] Bild till Stitches (visas som grå platshållare tills vidare).
+- [ ] Avståndsvariablerna för case-korten läggs in i Figma.
 - [ ] About- och Contact-sidorna designas senare.
 - [ ] "Gallery slider" byter namn i Figma (det är inte en karusell).
 - [ ] "Case" i menyn tas fram igen och får ett mål.
-- [ ] Riktiga bilder och texter till casen.
+- [ ] Riktiga bilder och texter på case-sidorna.
 - [ ] About-länken pekar på `#` tills About-sidan finns.
 - [ ] Testa i Safari och Firefox.

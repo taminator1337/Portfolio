@@ -222,11 +222,6 @@
 
 /* ---------- Case preview (Figma: "Case preview") ---------- */
 
-/* Figma använder 16px mellanrum här även på mobil */
-.work {
-  gap: 16px;
-}
-
 .work__title,
 .work__list {
   grid-column: 1 / -1;
@@ -235,12 +230,111 @@
 .work__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--grid-gap);
 }
 
 @media (min-width: 768px) {
   .work__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Case-kort (Figma: "Case mobile" och komponenterna MIRA, Stitches …) ---------- */
+
+/*
+  Mobil (och pekskärmar utan hover): bild med titel och kundnamn under.
+  Avstånden 8 / 4 / 16 px finns inte som variabler i Figma än.
+*/
+.case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.case-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-card__title {
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+  line-height: var(--leading-body-lg);
+}
+
+.case-card__client {
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body-md);
+}
+
+/*
+  Desktop med mus: texten ligger ovanpå bilden och visas vid hover (State=Hover).
+  Bilden blir suddig (blur 25px) och texten glider upp från 132px till 59px och tonas in.
+  Utfyllnaden räknas i procent av kortets bredd (696px i Figma):
+  59px = 8.48%, 91px = 13.07%, 73px = 10.49%, 47px = 6.75%.
+*/
+@media (min-width: 768px) and (hover: hover) {
+  .case-card {
+    display: block;
+    position: relative;
+    padding-bottom: 0;
+    overflow: hidden;
+    border-radius: var(--radius-l);
+    color: var(--background-primary);
+  }
+
+  .case-card--dark-text {
+    color: var(--text-primary);
+  }
+
+  /* Kort med bild har ingen grå bakgrund, så att den suddiga kanten tonar mot sidan */
+  .case-card__media:has(img) {
+    background-color: transparent;
+  }
+
+  .case-card__media img {
+    transition: filter 300ms ease;
+  }
+
+  .case-card__text {
+    position: absolute;
+    inset: 0;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    gap: 0;
+    padding: 8.48% 13.07% 10.49% 6.75%;
+    opacity: 0;
+    transform: translateY(14%);
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .case-card__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-subheading);
+    font-weight: 500;
+    line-height: var(--leading-subheading);
+  }
+
+  .case-card__client {
+    font-size: var(--text-body-lg);
+    line-height: var(--leading-body-lg);
+    text-transform: uppercase;
+  }
+
+  .case-card:hover .case-card__media img,
+  .case-card:focus-visible .case-card__media img {
+    filter: blur(25px);
+  }
+
+  .case-card:hover .case-card__text,
+  .case-card:focus-visible .case-card__text {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -433,16 +527,36 @@
   padding-inline: var(--grid-margin);
 }
 
-.case-grid__item--full {
-  grid-column: 1 / -1;
-}
-
+/* Rad 1: bild + text, rad 2: bred bild, rad 3: text + bild */
 .case-grid__item--left {
   grid-column: 1 / span 3;
+  grid-row: 1;
+}
+
+.case-grid__item--full {
+  grid-column: 1 / -1;
+  grid-row: 2;
 }
 
 .case-grid__item--right {
   grid-column: 4 / span 3;
+  grid-row: 3;
+}
+
+/* Texterna bredvid bilderna (Figma: "Article" / "Case text") */
+.case-grid__text--first {
+  grid-column: 5 / span 2;
+  grid-row: 1;
+  align-self: start;
+  padding-top: var(--grid-margin);
+  text-align: right;
+}
+
+.case-grid__text--second {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  align-self: start;
+  padding-block: 8px var(--grid-margin);
 }
 
 @media (min-width: 768px) {
@@ -452,6 +566,16 @@
 
   .case-grid__item--right {
     grid-column: 7 / span 6;
+  }
+
+  .case-grid__text--first {
+    grid-column: 7 / span 4;
+    text-align: left;
+  }
+
+  .case-grid__text--second {
+    grid-column: 1 / span 4;
+    padding-block: 0 var(--grid-margin);
   }
 }
 
@@ -463,12 +587,12 @@
 }
 
 @media (min-width: 768px) {
-  /* Figma: kolumn 1–4. Rubriken får hela bredden så att den inte bryts under 1440px. */
+  /* Figma: rubriken kolumn 1–6. Den får hela bredden så att den inte bryts under 1440px. */
   .hero__title {
     grid-column: 1 / -1;
   }
 
   .hero__intro {
-    grid-column: 1 / span 6;
+    grid-column: 1 / -1;
   }
 }
