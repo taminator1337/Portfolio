@@ -103,7 +103,7 @@ konsolfel, kontrast, tangentbord och skärmläsarnamn i Chromium. Safari och Fir
 
 ### Uppdatering 2026-11-30 (Figma: MIRA-sidan)
 
-- mira.html har riktig text och riktiga bilder. Case details är öppen från start, som i Figma.
+- mira.html har riktig text och riktiga bilder. Case details är stängd från start, som på de andra case-sidorna.
 - Telefonbilden: på desktop en bred 16:9-bild. På mobil är den bredare än skärmen, går att svepa
   i sidled och rullar långsamt fram och tillbaka. Den vita toningen till vänster ligger kvar när
   bilden rullar. Rullningen pausar när man rör bilden och är avstängd vid "minska rörelse".
